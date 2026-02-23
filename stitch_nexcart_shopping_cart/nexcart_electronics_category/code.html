@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NexCart - Electronics</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Custom Scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Sticky Header Wrapper -->
+<div class="sticky top-0 z-50 bg-white dark:bg-background-dark shadow-sm border-b border-slate-200 dark:border-slate-800">
+<!-- Main Header -->
+<header class="flex items-center justify-between whitespace-nowrap px-6 lg:px-10 py-3">
+<div class="flex items-center gap-8 w-full max-w-[1400px] mx-auto">
+<!-- Logo -->
+<a class="flex items-center gap-2 text-slate-900 dark:text-white shrink-0 group" href="#">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-3xl">shopping_cart_checkout</span>
+</div>
+<h2 class="text-xl font-black leading-tight tracking-tight group-hover:text-primary transition-colors">NexCart</h2>
+</a>
+<!-- Search Bar -->
+<div class="hidden md:flex flex-1 max-w-2xl mx-4">
+<div class="flex w-full items-stretch rounded-lg h-10 ring-1 ring-slate-200 dark:ring-slate-700 focus-within:ring-2 focus-within:ring-primary overflow-hidden transition-shadow">
+<div class="text-slate-500 bg-slate-100 dark:bg-slate-800 dark:text-slate-400 flex items-center justify-center pl-3 border-r border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-none focus:ring-0 placeholder:text-slate-400 px-3 text-sm" placeholder="Search Electronics, Groceries, and more..."/>
+<button class="bg-primary hover:bg-primary/90 text-white px-5 font-bold text-sm transition-colors">
+                            Search
+                        </button>
+</div>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center justify-end gap-6 shrink-0 ml-auto">
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors flex flex-col items-center leading-none gap-1" href="#">
+<span class="text-xs font-normal opacity-70">Hello, Sign in</span>
+<span>Account</span>
+</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors flex flex-col items-center leading-none gap-1" href="#">
+<span class="text-xs font-normal opacity-70">Returns</span>
+<span>&amp; Orders</span>
+</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative text-slate-900 dark:text-white hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[28px]">shopping_cart</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">2</span>
+</button>
+<button class="lg:hidden p-1 text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Sub Header / Navigation -->
+<div class="bg-slate-50 dark:bg-[#15202b] border-b border-slate-200 dark:border-slate-800 px-6 lg:px-10 py-2 overflow-x-auto">
+<div class="w-full max-w-[1400px] mx-auto flex items-center gap-6 text-sm">
+<button class="flex items-center gap-1 font-bold text-slate-900 dark:text-white hover:text-primary whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">menu</span> All
+                </button>
+<a class="text-slate-700 dark:text-slate-300 font-medium hover:text-primary whitespace-nowrap" href="#">Today's Deals</a>
+<a class="text-slate-700 dark:text-slate-300 font-medium hover:text-primary whitespace-nowrap" href="#">Customer Service</a>
+<a class="text-slate-700 dark:text-slate-300 font-medium hover:text-primary whitespace-nowrap" href="#">Registry</a>
+<a class="text-slate-700 dark:text-slate-300 font-medium hover:text-primary whitespace-nowrap" href="#">Gift Cards</a>
+<a class="text-slate-700 dark:text-slate-300 font-medium hover:text-primary whitespace-nowrap" href="#">Sell</a>
+<a class="text-primary font-bold whitespace-nowrap ml-auto" href="#">Electronics Deals</a>
+</div>
+</div>
+</div>
+<!-- Main Content Layout -->
+<main class="flex-grow w-full max-w-[1400px] mx-auto px-6 py-8 lg:px-10 flex flex-col md:flex-row gap-8">
+<!-- Sidebar Filters (Desktop) -->
+<aside class="hidden md:flex flex-col w-64 shrink-0 gap-6">
+<!-- Breadcrumbs in sidebar for context, or can be above title -->
+<div class="flex flex-col gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+<h3 class="font-bold text-slate-900 dark:text-white">Department</h3>
+<ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+<li><a class="font-bold text-primary flex items-center gap-2" href="#"><span class="material-symbols-outlined text-base">chevron_right</span> Electronics</a></li>
+<li class="pl-4"><a class="hover:text-primary" href="#">Headphones</a></li>
+<li class="pl-4"><a class="hover:text-primary" href="#">Televisions</a></li>
+<li class="pl-4"><a class="hover:text-primary" href="#">Cameras</a></li>
+<li class="pl-4"><a class="hover:text-primary" href="#">Computers</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+<h3 class="font-bold text-slate-900 dark:text-white">Price</h3>
+<ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+<li><a class="hover:text-primary" href="#">Under $25</a></li>
+<li><a class="hover:text-primary" href="#">$25 to $50</a></li>
+<li><a class="hover:text-primary" href="#">$50 to $100</a></li>
+<li><a class="hover:text-primary" href="#">$100 to $200</a></li>
+<li><a class="hover:text-primary" href="#">$200 &amp; Above</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<h3 class="font-bold text-slate-900 dark:text-white">Avg. Customer Review</h3>
+<div class="space-y-2 text-sm cursor-pointer">
+<div class="flex items-center gap-1 text-amber-400">
+<span class="material-symbols-outlined text-xl filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-xl filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-xl filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-xl filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-xl">star</span>
+<span class="text-slate-600 dark:text-slate-400 ml-1">&amp; Up</span>
+</div>
+<div class="flex items-center gap-1 text-amber-400">
+<span class="material-symbols-outlined text-xl filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-xl filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-xl filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-xl">star</span>
+<span class="material-symbols-outlined text-xl">star</span>
+<span class="text-slate-600 dark:text-slate-400 ml-1">&amp; Up</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Product Listing Area -->
+<section class="flex-1 flex flex-col gap-6">
+<!-- Breadcrumbs & Title Header -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="font-medium text-slate-900 dark:text-white">Electronics</span>
+</div>
+<div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+<div>
+<h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Electronics</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1 text-base">Shop the latest gadgets and premium devices.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">Sort by:</span>
+<select class="form-select bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm rounded-lg focus:ring-primary focus:border-primary py-1.5 pl-3 pr-8">
+<option>Featured</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Avg. Customer Review</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Products Grid (Exactly 2 Columns) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+<!-- Product Card 1 -->
+<article class="group flex flex-col bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl hover:border-primary/30 transition-all duration-300">
+<!-- Image Container -->
+<div class="relative w-full aspect-[4/3] bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-8 overflow-hidden">
+<div class="absolute top-4 left-4 z-10 bg-rose-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-sm">Best Seller</div>
+<button class="absolute top-4 right-4 z-10 text-slate-400 hover:text-rose-500 transition-colors bg-white dark:bg-slate-800 rounded-full p-2 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px] filled" style="font-variation-settings: 'FILL' 0">favorite</span>
+</button>
+<img alt="High-end wireless over-ear headphones on light background" class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal group-hover:scale-105 transition-transform duration-500" data-alt="High-end wireless over-ear headphones on light background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEzuLVbJc6Z3_xuV0yblTvO0UaKt4Wo5V1JUZrn_f6LgQwuyrAk1jf_5lDM7IH38LYBuSOcabvYYLUZithzJMQX1C_goPagoJcoKN_9PTYKfa0wBB2K8CNLMcOOZlQY-IeTbtC-5H1w7IX5fBl8zDG7Fj_ACi5G9lvYd80Ifc8hgpDqmoa63RPmcKy54jOqdsPAdM2LcfunRFf0hQ-DCvjsPOws2dgSicTkgMyhMCwokbxyfk7vgLm9FuD1_3OFEs7rCbS4nmimL-r"/>
+</div>
+<!-- Content -->
+<div class="flex flex-col flex-1 p-6 gap-3">
+<div class="flex flex-col gap-1">
+<a class="text-lg font-bold text-slate-900 dark:text-white leading-tight group-hover:text-primary transition-colors" href="#">
+                                Sony WH-1000XM5 Wireless Noise Canceling Headphones
+                            </a>
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+<span>Sony</span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span>Black</span>
+</div>
+</div>
+<!-- Rating -->
+<div class="flex items-center gap-1">
+<div class="flex text-amber-400 text-sm">
+<span class="material-symbols-outlined text-[18px] filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-[18px] filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-[18px] filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-[18px] filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-[18px] filled" style="font-variation-settings: 'FILL' 1">star_half</span>
+</div>
+<span class="text-xs font-medium text-primary ml-1 hover:underline cursor-pointer">4,821 ratings</span>
+</div>
+<!-- Price Section -->
+<div class="mt-auto pt-2 flex items-baseline gap-2">
+<span class="text-xs align-top font-medium mt-1">$</span>
+<span class="text-3xl font-black text-slate-900 dark:text-white">348</span>
+<span class="text-xs align-top font-medium mt-1">00</span>
+<span class="ml-2 text-sm text-slate-400 line-through font-medium">$399.99</span>
+</div>
+<p class="text-sm text-green-600 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                            In Stock
+                        </p>
+<!-- Action -->
+<div class="mt-2">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold h-11 rounded-lg shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                Add to Cart
+                            </button>
+</div>
+</div>
+</article>
+<!-- Product Card 2 -->
+<article class="group flex flex-col bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl hover:border-primary/30 transition-all duration-300">
+<!-- Image Container -->
+<div class="relative w-full aspect-[4/3] bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-8 overflow-hidden">
+<button class="absolute top-4 right-4 z-10 text-slate-400 hover:text-rose-500 transition-colors bg-white dark:bg-slate-800 rounded-full p-2 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px] filled" style="font-variation-settings: 'FILL' 0">favorite</span>
+</button>
+<img alt="Curved ultra-wide gaming monitor showing colorful graphics" class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal group-hover:scale-105 transition-transform duration-500" data-alt="Curved ultra-wide gaming monitor showing colorful graphics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwrv1tc9jHD4wzARFdfDZW_rJaSQtJoko02mGcRxLqf0kKDaiIoVjuKgPlBtk1E_A7VM3ObWYbzK2fvAZ8ivEgsCNEwkAFT03GPKop54z3ays1n7mIj4SKvHPTrIqGRJVztLuGf8Z8rW8RX51PYvRCaTTwOTdyOCN1stYVzLQwwDLaU7Wy2YCBOmiSZt2D_tb6_soAQc6_Vn78D9RxpIjUYSqiQ5NFaGHAY3J_bstWHJPILrWtTM8CvY5ybzlOS6EVfGUxW3h_Y3uj"/>
+</div>
+<!-- Content -->
+<div class="flex flex-col flex-1 p-6 gap-3">
+<div class="flex flex-col gap-1">
+<a class="text-lg font-bold text-slate-900 dark:text-white leading-tight group-hover:text-primary transition-colors" href="#">
+                                Samsung Odyssey G9 49" Gaming Monitor, 240Hz, 1ms
+                            </a>
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+<span>Samsung</span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span>White</span>
+</div>
+</div>
+<!-- Rating -->
+<div class="flex items-center gap-1">
+<div class="flex text-amber-400 text-sm">
+<span class="material-symbols-outlined text-[18px] filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-[18px] filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-[18px] filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-[18px] filled" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+<span class="text-xs font-medium text-primary ml-1 hover:underline cursor-pointer">1,240 ratings</span>
+</div>
+<!-- Price Section -->
+<div class="mt-auto pt-2 flex items-baseline gap-2">
+<span class="text-xs align-top font-medium mt-1">$</span>
+<span class="text-3xl font-black text-slate-900 dark:text-white">1,199</span>
+<span class="text-xs align-top font-medium mt-1">99</span>
+<span class="ml-2 text-sm text-slate-400 line-through font-medium">$1,399.99</span>
+</div>
+<p class="text-sm text-slate-500 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+                            Free Prime Delivery
+                        </p>
+<!-- Action -->
+<div class="mt-2">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold h-11 rounded-lg shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                Add to Cart
+                            </button>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination (Visual only) -->
+<div class="flex justify-center mt-10">
+<nav class="flex items-center gap-1">
+<button class="p-2 text-slate-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg bg-primary text-white font-bold text-sm">1</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-sm">2</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-sm">3</button>
+<span class="w-9 h-9 flex items-center justify-center text-slate-400">...</span>
+<button class="p-2 text-slate-600 dark:text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</section>
+</main>
+<!-- Footer Simplified -->
+<footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 mt-auto">
+<div class="bg-slate-50 dark:bg-[#15202b] py-8 text-center border-b border-slate-200 dark:border-slate-800">
+<div class="flex flex-col gap-2">
+<p class="text-sm font-medium text-slate-900 dark:text-white">See personalized recommendations</p>
+<button class="mx-auto bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-8 py-2 rounded-lg text-sm shadow-sm w-fit transition-colors">Sign in</button>
+<p class="text-xs text-slate-500">New customer? <a class="text-primary hover:underline" href="#">Start here.</a></p>
+</div>
+</div>
+<div class="py-6 text-center text-slate-500 dark:text-slate-400 text-sm">
+             © 2024 NexCart, Inc. or its affiliates
+        </div>
+</footer>
+</body></html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NexCart - Shopping Cart</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/20 selection:text-primary">
+<div class="flex min-h-screen w-full flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-[#1a2634] shadow-sm border-b border-slate-200 dark:border-slate-800">
+<div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
+<!-- Logo & Location -->
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2 group" href="#">
+<div class="flex h-8 w-8 items-center justify-center rounded bg-primary text-white transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">NexCart</h1>
+</a>
+<button class="hidden lg:flex items-center gap-1 text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<div class="flex flex-col items-start leading-none">
+<span class="text-xs text-slate-500 dark:text-slate-500">Deliver to</span>
+<span class="font-bold">New York 10001</span>
+</div>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="hidden md:flex flex-1 max-w-2xl px-8">
+<div class="flex w-full overflow-hidden rounded-lg shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 focus-within:ring-2 focus-within:ring-primary">
+<div class="flex items-center bg-slate-100 dark:bg-slate-800 px-3 border-r border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="text-xs font-medium text-slate-600 dark:text-slate-300">All</span>
+<span class="material-symbols-outlined text-[16px] ml-1 text-slate-500">arrow_drop_down</span>
+</div>
+<input class="w-full border-none bg-white dark:bg-[#1a2634] py-2 px-4 text-sm focus:ring-0 placeholder:text-slate-400 dark:placeholder:text-slate-500 dark:text-white" placeholder="Search NexCart..." type="text"/>
+<button class="bg-primary hover:bg-blue-600 px-4 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white">search</span>
+</button>
+</div>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-6">
+<a class="hidden md:flex flex-col text-sm leading-tight hover:text-primary transition-colors" href="#">
+<span class="text-xs text-slate-500 dark:text-slate-400">Hello, Sign in</span>
+<span class="font-bold">Account &amp; Lists</span>
+</a>
+<a class="hidden md:flex flex-col text-sm leading-tight hover:text-primary transition-colors" href="#">
+<span class="text-xs text-slate-500 dark:text-slate-400">Returns</span>
+<span class="font-bold">&amp; Orders</span>
+</a>
+<a class="flex items-center gap-1 group relative" href="#">
+<div class="relative">
+<span class="material-symbols-outlined text-[32px] group-hover:text-primary transition-colors">shopping_cart</span>
+<span class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-white ring-2 ring-white dark:ring-[#1a2634]">3</span>
+</div>
+<span class="hidden font-bold md:block group-hover:text-primary transition-colors">Cart</span>
+</a>
+</div>
+</div>
+<!-- Sub Header -->
+<div class="bg-[#232f3e] text-white py-2 px-4 sm:px-6 lg:px-8 overflow-x-auto no-scrollbar">
+<div class="mx-auto flex max-w-[1440px] items-center gap-6 text-sm whitespace-nowrap">
+<button class="flex items-center gap-1 font-bold hover:text-primary-200">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+                        All
+                    </button>
+<a class="hover:underline" href="#">Today's Deals</a>
+<a class="hover:underline" href="#">Customer Service</a>
+<a class="hover:underline" href="#">Registry</a>
+<a class="hover:underline" href="#">Gift Cards</a>
+<a class="hover:underline" href="#">Sell</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 bg-background-light dark:bg-background-dark py-8">
+<div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Cart Items -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Cart Container -->
+<div class="rounded-lg bg-white dark:bg-[#1a2634] p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<!-- Cart Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-200 dark:border-slate-700 pb-4 mb-4">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Shopping Cart</h2>
+<a class="text-sm text-primary hover:underline hover:text-blue-600 mt-1 inline-block" href="#">Deselect all items</a>
+</div>
+<span class="hidden sm:block text-sm font-medium text-slate-500 dark:text-slate-400">Price</span>
+</div>
+<!-- Cart Item 1 -->
+<div class="flex flex-col sm:flex-row gap-4 py-6 border-b border-slate-200 dark:border-slate-700 last:border-0 last:pb-0">
+<div class="pt-2">
+<input checked="" class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-700 dark:ring-offset-slate-900" type="checkbox"/>
+</div>
+<div class="shrink-0">
+<img alt="Sony Headphones silver color on white background" class="h-32 w-32 rounded-lg object-cover bg-slate-100 dark:bg-slate-800" data-alt="Sony Headphones silver color on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl7LYlfXTgblaqaK1-ovJRrzWQ_LH_lXfw9mpFLTARUElTXrRXLerJ_gRSPPN7WAxKzV9-yMZeKzku91HvDDTXKjfjcV8TXG1ttLNc1m4B-xhOs9JanMqUQEz7mgS-6qekHyePO6J_1Qgi_RPbx9KpyFCXPNSm1NImp4KSvR8SnxGTRgVpuiaAB1kPyzVPb0JLj7QwMQUQCRgB-p0fotPDD0MUmUlMZ47SEfYhN1Iq-8WehZmAcPxdP3NY2DaFsBrKJHABCsZqIrLG"/>
+</div>
+<div class="flex flex-1 flex-col gap-2">
+<div class="flex justify-between items-start">
+<div>
+<a class="text-lg font-medium text-slate-900 dark:text-white hover:text-primary dark:hover:text-primary hover:underline line-clamp-2" href="#">
+                                                Sony WH-1000XM5 Wireless Noise Canceling Headphones, 30-hour Battery Life - Silver
+                                            </a>
+<p class="text-xs text-green-600 dark:text-green-400 font-medium mt-1">In Stock</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Eligible for FREE Shipping &amp; Free Returns</p>
+<div class="flex items-center gap-1 mt-1">
+<input class="h-3 w-3 rounded border-slate-300 text-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-700" id="gift1" type="checkbox"/>
+<label class="text-xs text-slate-600 dark:text-slate-300" for="gift1">This is a gift <a class="text-primary hover:underline" href="#">Learn more</a></label>
+</div>
+</div>
+<p class="text-lg font-bold text-slate-900 dark:text-white sm:hidden">$348.00</p>
+</div>
+<div class="flex flex-wrap items-center gap-4 mt-2">
+<select class="block w-20 rounded-md border-0 bg-slate-100 dark:bg-slate-800 py-1.5 pl-3 pr-8 text-sm text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-300 dark:ring-slate-600 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6">
+<option>Qty: 1</option>
+<option>Qty: 2</option>
+<option>Qty: 3</option>
+<option>Qty: 4</option>
+</select>
+<span class="h-4 w-px bg-slate-300 dark:bg-slate-600"></span>
+<button class="text-sm text-primary hover:underline hover:text-blue-600">Delete</button>
+<span class="h-4 w-px bg-slate-300 dark:bg-slate-600"></span>
+<button class="text-sm text-primary hover:underline hover:text-blue-600">Save for later</button>
+<span class="h-4 w-px bg-slate-300 dark:bg-slate-600"></span>
+<button class="text-sm text-primary hover:underline hover:text-blue-600">Compare with similar items</button>
+</div>
+</div>
+<div class="hidden sm:block text-right">
+<p class="text-lg font-bold text-slate-900 dark:text-white">$348.00</p>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="flex flex-col sm:flex-row gap-4 py-6 border-b border-slate-200 dark:border-slate-700 last:border-0 last:pb-0">
+<div class="pt-2">
+<input checked="" class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-700 dark:ring-offset-slate-900" type="checkbox"/>
+</div>
+<div class="shrink-0">
+<img alt="Apple AirTags 4 pack white on white background" class="h-32 w-32 rounded-lg object-cover bg-slate-100 dark:bg-slate-800" data-alt="Apple AirTags 4 pack white on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDhnXA8NpMAjXw4ZGe_1z5AoYNZHTc9MIIdZlUWoHSy4cd2L6eUjAQVMOAHaEdAJsoWnqMX_I_PoiQD60ISYb_5DEWKxpR4wOphmk00qpMO0_i_k3FQZkemv0T3q2iNe5ISSm-Ev8KPzW102G-CvLoBs8JHnFKxRywOZmEpNTLT5_2Rxa_IEOik3QzbKdGUK9brYLGpI2frDMBRA-gSwSo7C4ny1bDiJIckTjIK__Zt9P3FXJ-6TC6L87pjZTq5bCUDy-2EdLkWgh3"/>
+</div>
+<div class="flex flex-1 flex-col gap-2">
+<div class="flex justify-between items-start">
+<div>
+<a class="text-lg font-medium text-slate-900 dark:text-white hover:text-primary dark:hover:text-primary hover:underline line-clamp-2" href="#">
+                                                Apple AirTag 4 Pack
+                                            </a>
+<p class="text-xs text-green-600 dark:text-green-400 font-medium mt-1">In Stock</p>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="text-xs font-bold text-primary">Prime</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">&amp; FREE Returns</span>
+</div>
+<div class="flex items-center gap-1 mt-1">
+<input class="h-3 w-3 rounded border-slate-300 text-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-700" id="gift2" type="checkbox"/>
+<label class="text-xs text-slate-600 dark:text-slate-300" for="gift2">This is a gift <a class="text-primary hover:underline" href="#">Learn more</a></label>
+</div>
+</div>
+<p class="text-lg font-bold text-slate-900 dark:text-white sm:hidden">$89.00</p>
+</div>
+<div class="flex flex-wrap items-center gap-4 mt-2">
+<select class="block w-20 rounded-md border-0 bg-slate-100 dark:bg-slate-800 py-1.5 pl-3 pr-8 text-sm text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-300 dark:ring-slate-600 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6">
+<option>Qty: 1</option>
+<option>Qty: 2</option>
+<option>Qty: 3</option>
+<option>Qty: 4</option>
+</select>
+<span class="h-4 w-px bg-slate-300 dark:bg-slate-600"></span>
+<button class="text-sm text-primary hover:underline hover:text-blue-600">Delete</button>
+<span class="h-4 w-px bg-slate-300 dark:bg-slate-600"></span>
+<button class="text-sm text-primary hover:underline hover:text-blue-600">Save for later</button>
+</div>
+</div>
+<div class="hidden sm:block text-right">
+<p class="text-lg font-bold text-slate-900 dark:text-white">$89.00</p>
+</div>
+</div>
+<!-- Cart Item 3 -->
+<div class="flex flex-col sm:flex-row gap-4 py-6 border-b border-slate-200 dark:border-slate-700 last:border-0 last:pb-0">
+<div class="pt-2">
+<input checked="" class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-700 dark:ring-offset-slate-900" type="checkbox"/>
+</div>
+<div class="shrink-0">
+<img alt="White USB-C charging block and cable" class="h-32 w-32 rounded-lg object-cover bg-slate-100 dark:bg-slate-800" data-alt="White USB-C charging block and cable" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMUdc5D1nwqSXTSfUvMfEBc-SnCWzYu0VG0D9foPkPAmeB9sxgF5DJEE0B0868rva7w3bCJEuwHlCYAMBPUMgj_WsDnwbr8RCmfhptRHlVdgyd8HfYHh9xgS7u9pTrpMjoB1W-SiFnUpHiPIMTcds_sXQRANGJdA8-MsbtJNkeGTiZQt3M78dGDs7J0cE4zx46p_-3vp0Z-O7OrWBjSZwk5vN3YyG1CeqYh-V9sZWLbZbzO4LNhD9sMGh6zpYl63Zi9axjp-5TL880"/>
+</div>
+<div class="flex flex-1 flex-col gap-2">
+<div class="flex justify-between items-start">
+<div>
+<a class="text-lg font-medium text-slate-900 dark:text-white hover:text-primary dark:hover:text-primary hover:underline line-clamp-2" href="#">
+                                                Anker USB C Charger, 20W PIQ 3.0 Durable Compact Fast Charger, PowerPort III Cube
+                                            </a>
+<p class="text-xs text-orange-600 dark:text-orange-400 font-medium mt-1">Only 3 left in stock - order soon.</p>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="text-xs font-bold text-primary">Prime</span>
+</div>
+<div class="flex items-center gap-1 mt-1">
+<input class="h-3 w-3 rounded border-slate-300 text-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-700" id="gift3" type="checkbox"/>
+<label class="text-xs text-slate-600 dark:text-slate-300" for="gift3">This is a gift <a class="text-primary hover:underline" href="#">Learn more</a></label>
+</div>
+</div>
+<p class="text-lg font-bold text-slate-900 dark:text-white sm:hidden">$19.99</p>
+</div>
+<div class="flex flex-wrap items-center gap-4 mt-2">
+<select class="block w-20 rounded-md border-0 bg-slate-100 dark:bg-slate-800 py-1.5 pl-3 pr-8 text-sm text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-300 dark:ring-slate-600 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6">
+<option>Qty: 1</option>
+<option selected="">Qty: 2</option>
+<option>Qty: 3</option>
+<option>Qty: 4</option>
+</select>
+<span class="h-4 w-px bg-slate-300 dark:bg-slate-600"></span>
+<button class="text-sm text-primary hover:underline hover:text-blue-600">Delete</button>
+<span class="h-4 w-px bg-slate-300 dark:bg-slate-600"></span>
+<button class="text-sm text-primary hover:underline hover:text-blue-600">Save for later</button>
+</div>
+</div>
+<div class="hidden sm:block text-right">
+<p class="text-lg font-bold text-slate-900 dark:text-white">$39.98</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">$19.99/count</p>
+</div>
+</div>
+<!-- Subtotal Row in Cart (Mobile/Tablet helper) -->
+<div class="flex justify-end pt-4">
+<p class="text-lg text-slate-900 dark:text-white">Subtotal (4 items): <span class="font-bold text-xl">$476.98</span></p>
+</div>
+</div>
+<!-- Saved for later / Upsell Section -->
+<div class="rounded-lg bg-white dark:bg-[#1a2634] p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Your recently viewed items</h3>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<!-- Upsell Item 1 -->
+<div class="flex flex-col gap-2">
+<div class="aspect-square w-full rounded-md bg-slate-100 dark:bg-slate-800 p-4 flex items-center justify-center">
+<img alt="Smart Watch with black band" class="h-full w-full object-contain" data-alt="Smart Watch with black band" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqbtfioOXk-stwM7fMjo2r1o8cpXQFeF5Ruh2s_45D7uYGTvCUYUkaZf67GFmLeunwkkltMiji0hjoLAPzbcACAiMm9FCj7RXWhiaShvvG26exX6VdLod2pSaQwYldOKNBHjSB75-Y36gcIJ91Chsj52rvJn0UzNfCAAm_-2rjk-n6FADg57UTR76sA0wPK4KfB-MDoS5qNLMp8jYYKvOQzgEDwCkhIhL-kvaV_-Sg-4p0QfrQDP2NR9u-QL2pDKmJ2Ipj9rXtbTtY"/>
+</div>
+<a class="text-sm font-medium text-primary hover:underline line-clamp-2" href="#">Smart Watch Series 7, GPS, Midnight Aluminum</a>
+<div class="text-sm font-bold text-red-700 dark:text-red-400">$329.00</div>
+<button class="text-xs bg-[#ffd814] hover:bg-[#f7ca00] text-black border border-[#fcd200] rounded-full py-1 px-3 w-fit font-medium shadow-sm transition-colors">Add to Cart</button>
+</div>
+<!-- Upsell Item 2 -->
+<div class="flex flex-col gap-2">
+<div class="aspect-square w-full rounded-md bg-slate-100 dark:bg-slate-800 p-4 flex items-center justify-center">
+<img alt="Laptop stand silver metal" class="h-full w-full object-contain" data-alt="Laptop stand silver metal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWEbW2N9KjDqaPUcWcI9jTJbw_nUn2pVq-huU9tBXFQPhm_w7G7QYsaWIRL7TqUYyWqiZwim56wMYmh5KwM26uMxh4WZ-SXBOJUJ9zluI4GihnTOoY4OMMaRtOYvdUll_vtGv0O_Co_QyFOD9x4cW5QOPeWe3iBIr_qxCHwXqtS78zsZmduH15gLK6YhwxS9WIKGUxKgpaDSD7TSVa9dQFlp2FBH8V_5R_pm9SfjVioKLwsg7LjCGAsghJg-QNQjrP5oDeHfhdVePx"/>
+</div>
+<a class="text-sm font-medium text-primary hover:underline line-clamp-2" href="#">Ergonomic Laptop Stand, Aluminum Computer Riser</a>
+<div class="text-sm font-bold text-red-700 dark:text-red-400">$24.99</div>
+<button class="text-xs bg-[#ffd814] hover:bg-[#f7ca00] text-black border border-[#fcd200] rounded-full py-1 px-3 w-fit font-medium shadow-sm transition-colors">Add to Cart</button>
+</div>
+<!-- Upsell Item 3 -->
+<div class="flex flex-col gap-2">
+<div class="aspect-square w-full rounded-md bg-slate-100 dark:bg-slate-800 p-4 flex items-center justify-center">
+<img alt="Mechanical keyboard rgb lights" class="h-full w-full object-contain" data-alt="Mechanical keyboard rgb lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACDaAfwPawvk3ATbhK21iLdyyedkjkxoK7RmSCFWr0pUfkskipSC1tp0SsHTwCw8m5OzswtxwPa6_X8M5PA2Ylayv7I87Er2uo9dp3UvLXCpyVPs86mONwbG2R9uOPadY0fOjtUZPr-vAGSDPreimczh4tfTh-ELVd7EzyFdJ5IjeXxZ2EpDjfX4OUM6H4DD8-CFoI0ko97UTnD8W3Z63GfUoQSvHkr68aonBvcXg16n-57O-C291grGwD3bqU2y-FAfDklCBgG5xB"/>
+</div>
+<a class="text-sm font-medium text-primary hover:underline line-clamp-2" href="#">RGB Mechanical Gaming Keyboard, Red Switches</a>
+<div class="text-sm font-bold text-red-700 dark:text-red-400">$59.99</div>
+<button class="text-xs bg-[#ffd814] hover:bg-[#f7ca00] text-black border border-[#fcd200] rounded-full py-1 px-3 w-fit font-medium shadow-sm transition-colors">Add to Cart</button>
+</div>
+<!-- Upsell Item 4 -->
+<div class="flex flex-col gap-2">
+<div class="aspect-square w-full rounded-md bg-slate-100 dark:bg-slate-800 p-4 flex items-center justify-center">
+<img alt="Wireless mouse black" class="h-full w-full object-contain" data-alt="Wireless mouse black" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHByMXrSuknTj55xnt-h0VSuTnJQoZ1vNR0pFskTWPAbbIRUCSPDkW6Tbiwi82ox00Qp_urAVYrJhrDCFGV13Dusr27MBBt3tv-7WXN1LhN7ZkMb44VJq7eXg1AAIbx0gdYyZCXSRSkKlsUkvSabrzHaU67CA5w6IORleSNaBSY6Sw9SAWx0r7TcfWn5IWNd_XZWMnq-vy5d19IyApEuItLRW3nhhW_M_XZpiiAR9yWTLJCamfO2Xs1V-hPjafVH_H53Z6lgjp2Fwg"/>
+</div>
+<a class="text-sm font-medium text-primary hover:underline line-clamp-2" href="#">Logitech MX Master 3S - Wireless Performance Mouse</a>
+<div class="text-sm font-bold text-red-700 dark:text-red-400">$99.99</div>
+<button class="text-xs bg-[#ffd814] hover:bg-[#f7ca00] text-black border border-[#fcd200] rounded-full py-1 px-3 w-fit font-medium shadow-sm transition-colors">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Order Summary (Sticky) -->
+<div class="lg:col-span-4 relative h-full">
+<div class="sticky top-24 space-y-4">
+<!-- Summary Box -->
+<div class="rounded-lg bg-white dark:bg-[#1a2634] p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<!-- Free Shipping Progress (Optional Nice-to-have) -->
+<div class="mb-4">
+<div class="flex items-center gap-2 text-sm text-green-600 dark:text-green-400 font-medium mb-1">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                        Your order qualifies for FREE Shipping.
+                                    </div>
+<p class="text-xs text-slate-500 dark:text-slate-400 ml-6">Choose this option at checkout.</p>
+</div>
+<div class="text-lg text-slate-900 dark:text-white mb-4">
+                                    Subtotal (4 items): <span class="font-bold text-xl">$476.98</span>
+</div>
+<div class="flex items-start gap-2 mb-6">
+<input class="mt-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-700" id="gift_summary" type="checkbox"/>
+<label class="text-sm text-slate-700 dark:text-slate-300" for="gift_summary">This order contains a gift</label>
+</div>
+<button class="w-full rounded-md bg-primary py-3 px-4 text-center text-sm font-semibold text-white shadow-sm hover:bg-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
+                                    Proceed to Checkout
+                                </button>
+</div>
+<!-- Trust / Extra Info Box -->
+<div class="rounded-lg bg-white dark:bg-[#1a2634] p-4 shadow-sm border border-slate-200 dark:border-slate-800">
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mb-2">NexCart Secure Transaction</h4>
+<div class="flex gap-2 mb-2">
+<div class="h-6 w-10 rounded bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-[10px] font-bold text-slate-400">VISA</div>
+<div class="h-6 w-10 rounded bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-[10px] font-bold text-slate-400">MC</div>
+<div class="h-6 w-10 rounded bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-[10px] font-bold text-slate-400">AMEX</div>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Your transaction is secured by industry standard encryption.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Simple) -->
+<footer class="bg-slate-100 dark:bg-[#0d141b] border-t border-slate-200 dark:border-slate-800 py-8 mt-auto">
+<div class="mx-auto max-w-[1440px] px-4 text-center">
+<p class="text-sm text-slate-500 dark:text-slate-400">© 2023 NexCart, Inc. or its affiliates</p>
+<div class="flex justify-center gap-6 mt-4 text-sm text-slate-600 dark:text-slate-400">
+<a class="hover:underline" href="#">Conditions of Use</a>
+<a class="hover:underline" href="#">Privacy Notice</a>
+<a class="hover:underline" href="#">Consumer Health Data Privacy Disclosure</a>
+<a class="hover:underline" href="#">Your Ads Privacy Choices</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

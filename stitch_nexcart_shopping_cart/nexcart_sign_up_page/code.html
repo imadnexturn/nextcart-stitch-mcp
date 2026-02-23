@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NexCart Sign Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col items-center py-6 font-display text-slate-900 dark:text-slate-100">
+<!-- Header / Logo Area -->
+<header class="w-full flex justify-center pb-6">
+<div class="flex items-center gap-2 text-slate-900 dark:text-slate-100">
+<div class="size-8 text-slate-900 dark:text-slate-100">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="4"></path>
+</svg>
+</div>
+<h1 class="text-2xl font-bold tracking-tight">NexCart</h1>
+</div>
+</header>
+<!-- Main Card Container -->
+<main class="w-full max-w-[350px] sm:max-w-[400px]">
+<!-- Sign Up Card -->
+<div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-6 sm:p-8 shadow-sm">
+<h2 class="text-2xl font-medium mb-6 text-slate-900 dark:text-white">Create account</h2>
+<form class="flex flex-col gap-4">
+<!-- Your Name -->
+<label class="flex flex-col gap-1.5">
+<span class="text-sm font-bold text-slate-900 dark:text-slate-200">Your name</span>
+<input class="form-input block w-full rounded-md border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-1 focus:ring-primary px-3 py-2 text-sm placeholder:text-slate-400" placeholder="First and last name" type="text"/>
+</label>
+<!-- Mobile or Email -->
+<label class="flex flex-col gap-1.5">
+<span class="text-sm font-bold text-slate-900 dark:text-slate-200">Mobile number or email</span>
+<input class="form-input block w-full rounded-md border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-1 focus:ring-primary px-3 py-2 text-sm" type="text"/>
+</label>
+<!-- Password -->
+<label class="flex flex-col gap-1.5">
+<span class="text-sm font-bold text-slate-900 dark:text-slate-200">Password</span>
+<div class="relative">
+<input class="form-input block w-full rounded-md border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-1 focus:ring-primary pl-3 pr-10 py-2 text-sm placeholder:text-slate-400" placeholder="At least 6 characters" type="password"/>
+<!-- Info / Eye Icon -->
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined text-[18px]">info</span>
+</div>
+</div>
+<p class="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">info</span>
+                        Passwords must be at least 6 characters.
+                    </p>
+</label>
+<!-- Re-enter Password -->
+<label class="flex flex-col gap-1.5">
+<span class="text-sm font-bold text-slate-900 dark:text-slate-200">Re-enter password</span>
+<input class="form-input block w-full rounded-md border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-1 focus:ring-primary px-3 py-2 text-sm" type="password"/>
+</label>
+<!-- Action Button -->
+<button class="mt-2 w-full flex justify-center items-center bg-primary hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-md shadow-sm transition-colors text-sm" type="button">
+                    Continue
+                </button>
+<!-- Terms -->
+<p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                    By creating an account, you agree to NexCart's 
+                    <a class="text-primary hover:text-blue-700 hover:underline" href="#">Conditions of Use</a> and 
+                    <a class="text-primary hover:text-blue-700 hover:underline" href="#">Privacy Notice</a>.
+                </p>
+<div class="border-t border-slate-200 dark:border-slate-700 my-4"></div>
+<!-- Already have account -->
+<div class="text-sm text-slate-900 dark:text-slate-200">
+                    Already have an account? 
+                    <a class="text-primary hover:text-blue-700 hover:underline font-medium group inline-flex items-center" href="#">
+                        Sign in 
+                        <span class="material-symbols-outlined text-[16px] ml-0.5 group-hover:translate-x-0.5 transition-transform">arrow_right</span>
+</a>
+</div>
+<div class="text-sm text-slate-900 dark:text-slate-200 mt-1">
+                    Buying for work? 
+                    <a class="text-primary hover:text-blue-700 hover:underline font-medium group inline-flex items-center" href="#">
+                        Create a free business account
+                        <span class="material-symbols-outlined text-[16px] ml-0.5 group-hover:translate-x-0.5 transition-transform">arrow_right</span>
+</a>
+</div>
+</form>
+</div>
+<!-- Footer Links -->
+<div class="mt-8 flex flex-col items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
+<div class="w-full h-px bg-gradient-to-r from-transparent via-slate-300 dark:via-slate-700 to-transparent mb-4"></div>
+<div class="flex gap-8 justify-center w-full">
+<a class="hover:text-primary hover:underline transition-colors" href="#">Conditions of Use</a>
+<a class="hover:text-primary hover:underline transition-colors" href="#">Privacy Notice</a>
+<a class="hover:text-primary hover:underline transition-colors" href="#">Help</a>
+</div>
+<p class="mt-2 text-slate-500 dark:text-slate-500">© 1996-2024, NexCart.com, Inc. or its affiliates</p>
+</div>
+</main>
+</body></html>

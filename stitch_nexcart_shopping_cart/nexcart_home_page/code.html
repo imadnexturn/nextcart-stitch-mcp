@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NexCart - Home</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased min-h-screen flex flex-col">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 gap-4 sm:gap-8">
+<!-- Logo -->
+<div class="flex items-center gap-2 shrink-0">
+<div class="flex items-center justify-center size-8 bg-primary rounded text-white">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white hidden sm:block">NexCart</h2>
+</div>
+<!-- Search Bar -->
+<div class="flex-1 max-w-2xl hidden md:block">
+<form class="relative flex w-full">
+<div class="relative flex w-full">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="block w-full rounded-l-lg border-0 py-2.5 pl-10 text-slate-900 ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-slate-800 dark:text-white dark:ring-slate-700 sm:text-sm sm:leading-6" placeholder="Search for products, brands and more..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white font-medium px-6 py-2.5 rounded-r-lg -ml-px transition-colors duration-200" type="button">
+                            Search
+                        </button>
+</form>
+</div>
+<!-- Icons -->
+<div class="flex items-center gap-2 sm:gap-4 shrink-0">
+<button class="flex md:hidden p-2 text-slate-600 hover:text-primary dark:text-slate-300">
+<span class="material-symbols-outlined text-2xl">search</span>
+</button>
+<button class="relative p-2 text-slate-600 hover:text-primary dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-2xl">history</span>
+</button>
+<button class="relative p-2 text-slate-600 hover:text-primary dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+</button>
+<button class="relative p-2 text-slate-600 hover:text-primary dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined text-2xl">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[16px] text-center border-2 border-white dark:border-slate-900">2</span>
+</div>
+<span class="hidden lg:block text-sm font-semibold">$124.50</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sub-Header Navigation -->
+<div class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 overflow-x-auto">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+<nav class="flex space-x-8 h-10 items-center whitespace-nowrap text-sm font-medium">
+<a class="text-primary border-b-2 border-primary h-full flex items-center px-1" href="#">All Categories</a>
+<a class="text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-white h-full flex items-center px-1" href="#">Fashion</a>
+<a class="text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-white h-full flex items-center px-1" href="#">Electronics</a>
+<a class="text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-white h-full flex items-center px-1" href="#">Home &amp; Kitchen</a>
+<a class="text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-white h-full flex items-center px-1" href="#">Toys &amp; Games</a>
+<a class="text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-white h-full flex items-center px-1" href="#">Beauty</a>
+<a class="text-rose-600 hover:text-rose-700 dark:text-rose-500 font-bold h-full flex items-center px-1 gap-1" href="#">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+                        Deals
+                    </a>
+</nav>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+<!-- Hero Section -->
+<div class="relative overflow-hidden rounded-xl bg-slate-900 isolate">
+<div class="absolute inset-0 -z-10 h-full w-full bg-slate-900">
+<img alt="Shopping bags and summer sale items on colorful background" class="h-full w-full object-cover opacity-40 mix-blend-overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0TlwieIHbIHmvGhPOnqvopEtSjFpuBi_NYGTbgdVDkX4TaAUmyNBwAxx4jBqpKGbZkQFbyJkBJL83DPJfaL2-KGUbhv_HFpk6Me1f_055Gq6oWLDw6l6An5sX4DnErngUq_-f5gHDKdERC5uTfr3BoDQgr2U7PcM_FRLmdVf31ZfDwVVBIjYmNkZt24lIHN1ESGSbV-yE0FCHOzL7uw7pKmdBK1dwg80TWLW5Yo8_1jcMYu36f0MoZ54UzTFm9CSkXdA10NelWRiO"/>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/60 to-transparent"></div>
+</div>
+<div class="mx-auto max-w-2xl py-12 px-6 sm:px-12 lg:px-16 lg:py-24 text-left relative z-10 mr-auto lg:mr-0 lg:ml-0 lg:max-w-none">
+<div class="max-w-xl">
+<span class="inline-flex items-center rounded-md bg-primary/10 px-2 py-1 text-xs font-medium text-primary ring-1 ring-inset ring-primary/20 mb-4 bg-white/10 text-primary-200">Seasonal Offer</span>
+<h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl mb-4">
+                        Summer Clearance<br/>
+<span class="text-primary">Up to 50% Off</span>
+</h1>
+<p class="mt-4 text-lg leading-8 text-slate-300 mb-8 max-w-lg">
+                        Discover the hottest trends this season. From fashion to electronics, grab your favorites before they are gone.
+                    </p>
+<div class="flex items-center gap-x-6">
+<a class="rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all" href="#">
+                            Shop Sale
+                        </a>
+<a class="text-sm font-semibold leading-6 text-white hover:text-primary transition-colors flex items-center gap-1" href="#">
+                            View Collections <span aria-hidden="true">→</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Categories Grid -->
+<section>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Shop by Category</h2>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<!-- Category Item -->
+<a class="group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary hover:shadow-md transition-all duration-200" href="#">
+<div class="size-16 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">checkroom</span>
+</div>
+<span class="font-medium text-sm text-center">Fashion</span>
+</a>
+<a class="group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary hover:shadow-md transition-all duration-200" href="#">
+<div class="size-16 rounded-full bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">devices</span>
+</div>
+<span class="font-medium text-sm text-center">Electronics</span>
+</a>
+<a class="group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary hover:shadow-md transition-all duration-200" href="#">
+<div class="size-16 rounded-full bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">sports_esports</span>
+</div>
+<span class="font-medium text-sm text-center">Toys &amp; Games</span>
+</a>
+<a class="group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary hover:shadow-md transition-all duration-200" href="#">
+<div class="size-16 rounded-full bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">chair</span>
+</div>
+<span class="font-medium text-sm text-center">Home &amp; Living</span>
+</a>
+<a class="group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary hover:shadow-md transition-all duration-200" href="#">
+<div class="size-16 rounded-full bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">dermatology</span>
+</div>
+<span class="font-medium text-sm text-center">Beauty</span>
+</a>
+<a class="group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary hover:shadow-md transition-all duration-200" href="#">
+<div class="size-16 rounded-full bg-slate-50 dark:bg-slate-700 text-slate-600 dark:text-slate-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">category</span>
+</div>
+<span class="font-medium text-sm text-center">More</span>
+</a>
+</div>
+</section>
+<!-- Recommended For You -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Recommended for You</h2>
+<a class="text-sm font-semibold text-primary hover:text-primary/80" href="#">View all</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+<!-- Product Card 1 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+<div class="aspect-square overflow-hidden rounded-t-lg bg-slate-100 relative">
+<span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">-15%</span>
+<img alt="Silver wireless headphones on a pastel background" class="h-full w-full object-cover object-center group-hover:opacity-90 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuZB6hjzPMhjoijBfI0yucaHMcCA7IRNyqGJ_GnZGxbBsPkxzap2S3bUz0jvjWwbfjBXTAU7rwiIPDX_g6gPQ2KEbDJvb3at5o-xQYMgg2hgQQqV-_f5YeX69jzf3IdnqXGAnW3X6jo21GDyCa6OaPtVsGVZYIBauF1wzIAfX7s9Rbdk0wwqe43LUO3u1urrebD1Dn-xSdUHuPBy_7lChQPIda3IgzJiUt2wz9Alaq7w7hh0hXmf1SMkIasd6olx9v5ktCotvkQcRi"/>
+<button class="absolute bottom-3 right-3 p-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="mb-1 flex items-center gap-1">
+<div class="flex text-yellow-400 text-sm">
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none text-slate-300">star</span>
+</div>
+<span class="text-xs text-slate-500">(128)</span>
+</div>
+<h3 class="text-sm font-medium text-slate-900 dark:text-white mb-2 line-clamp-2">Premium Wireless Noise Cancelling Headphones</h3>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">$249.00</p>
+<p class="text-xs text-slate-500 line-through">$299.00</p>
+</div>
+<button class="rounded-full bg-primary/10 p-2 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+<div class="aspect-square overflow-hidden rounded-t-lg bg-slate-100 relative">
+<img alt="White minimalist smart watch on wrist" class="h-full w-full object-cover object-center group-hover:opacity-90 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFIVn55d3JzmSguFJOTnUPSnXEzd6rxsZz6QTBtx7f0VqZzurqudImCaC6tKShPb86sbNrRA5zBLhy3BQYtTrKzbIp33aZl40J5yaDfKL4x4aXe94P8IIJVU0DaJjyLB0LbdO-cMAn5UxFzqU1PQBdH3ouXfhl3XgqaRZPL1osKaES-BgqTPtm50C0Rr3kh-bytB6jslE2890_UMGpBMLoZPsQK1mMriccWs6JlIshAjh3FWnH9wV1HF7wdTp-Th5ibNd-0K-XYzFI"/>
+<button class="absolute bottom-3 right-3 p-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="mb-1 flex items-center gap-1">
+<div class="flex text-yellow-400 text-sm">
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+</div>
+<span class="text-xs text-slate-500">(542)</span>
+</div>
+<h3 class="text-sm font-medium text-slate-900 dark:text-white mb-2 line-clamp-2">Sleek Smart Fitness Watch Series 5</h3>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">$199.00</p>
+</div>
+<button class="rounded-full bg-primary/10 p-2 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+<div class="aspect-square overflow-hidden rounded-t-lg bg-slate-100 relative">
+<span class="absolute top-2 left-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">New</span>
+<img alt="Red athletic running shoe on white background" class="h-full w-full object-cover object-center group-hover:opacity-90 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmi_U-A6_YkZKVeTeysQVNRyJQn_HfiN2JpPDRzu7cxvQQsClhcFpRcCKOHbHx1vRtKYTR_PGTLrZMO-3w8DaAAX_x-M6guX6tfNXPzCZq3ar2Qj8Krsaw1S1DbLHDAQsHx2eZUC1sIwtCxvtTKnM8OZD_qJw62XUCRrjmhvV0zxUgo4kHpQwUqhVGaSs9jepGSqhDDlj-egxMa6uXfsDzsUT6rQ4VwZJsIOWJVfQpKGCeEJ8ADAeTbhfd7X3G19GcPtk8UZWK5FgH"/>
+<button class="absolute bottom-3 right-3 p-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="mb-1 flex items-center gap-1">
+<div class="flex text-yellow-400 text-sm">
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none text-slate-300">star</span>
+</div>
+<span class="text-xs text-slate-500">(89)</span>
+</div>
+<h3 class="text-sm font-medium text-slate-900 dark:text-white mb-2 line-clamp-2">Speedster Pro Running Shoes - Red</h3>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">$129.50</p>
+</div>
+<button class="rounded-full bg-primary/10 p-2 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+<div class="aspect-square overflow-hidden rounded-t-lg bg-slate-100 relative">
+<img alt="Modern black athletic shoe floating" class="h-full w-full object-cover object-center group-hover:opacity-90 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQyj78h3mE1MibRIymHLE2vwVgcTRTR1PangS7YR9t8KIZKcbCH9crUsoH3RlziPBcYxxNW9Zco_3wS7zjh-fphXqLYXr0LbqWk2SHyIpuWLL7pv5QbpFIqxToTtxkYI_duqJ6Gn6iP536BZu0boZv-ETdLdFis84EoRI3zcIwELxuR9PdNMSXayGI_OouhBhDaMJX2Ufp2rnPdkxTOA_0gh4uAyVBpRLY9cHvKmHfApiDQpLsjdoSw1nZ-EJqkHSKAG_Y1VPV-96r"/>
+<button class="absolute bottom-3 right-3 p-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="mb-1 flex items-center gap-1">
+<div class="flex text-yellow-400 text-sm">
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+</div>
+<span class="text-xs text-slate-500">(210)</span>
+</div>
+<h3 class="text-sm font-medium text-slate-900 dark:text-white mb-2 line-clamp-2">Urban Walker Casual Sneakers</h3>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">$85.00</p>
+</div>
+<button class="rounded-full bg-primary/10 p-2 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full hidden xl:flex">
+<div class="aspect-square overflow-hidden rounded-t-lg bg-slate-100 relative">
+<img alt="Advanced smart watch with colorful screen" class="h-full w-full object-cover object-center group-hover:opacity-90 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpt2uXwoJsjOP59jMWIlIPbWNbooN7DJY1jlCQREri_kXItHBa1Sercwm3RIZ8R0rDDAFziwFO-vvMz7o8F_GidXkAaCF0qhU5R3VDppR3hglgJxRCBo9XjX-ZVkx3RqyCqapCC8zoHefrbK-mEeUThNl3OVOphTDYUbW2GK0ZrligKubd-OMPcdspUHTXP7GcnDjzxgoDcWF679cACPIxuLvW8PtqZ63oVJfOZN37zB0bKF4mH4xkHaKoAgd8YyLSSyy_LGPILabF"/>
+<button class="absolute bottom-3 right-3 p-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="mb-1 flex items-center gap-1">
+<div class="flex text-yellow-400 text-sm">
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none text-slate-300">star</span>
+</div>
+<span class="text-xs text-slate-500">(16)</span>
+</div>
+<h3 class="text-sm font-medium text-slate-900 dark:text-white mb-2 line-clamp-2">TechLife Smart Watch 2024 Edition</h3>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">$155.00</p>
+</div>
+<button class="rounded-full bg-primary/10 p-2 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- New Arrivals Section -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">New Arrivals</h2>
+<a class="text-sm font-semibold text-primary hover:text-primary/80" href="#">View all</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+<!-- Product Card 1 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+<div class="aspect-square overflow-hidden rounded-t-lg bg-slate-100 relative">
+<img alt="Black gaming laptop with colorful keyboard lights" class="h-full w-full object-cover object-center group-hover:opacity-90 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxiJ4oBNxKvvELispy69RfFR0dkAKYESVtFOLFi8rvsLy_kQBRjwqsxdjBt2pAVDDLOMPMmFatm44WuQWR9oCkDHDn9OxEoz6kzdLFhNuvv_Ya-1D4zYBJmyVLVFw9WKf9bfUhqPw_pbyvtXR15WEXpLIygAPYFAaQ8WHm5TJprosTAXgh-9byO7oZEbQm5GKlQyWVOg-CEPLjxCL0AYeQ9aBo0E2HQ3dKGVKBDuMBe9geu4PqMuwT3H0xkzD5I_5MKSZ53tI28_kH"/>
+<button class="absolute bottom-3 right-3 p-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="mb-1 flex items-center gap-1">
+<div class="flex text-yellow-400 text-sm">
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+</div>
+<span class="text-xs text-slate-500">(42)</span>
+</div>
+<h3 class="text-sm font-medium text-slate-900 dark:text-white mb-2 line-clamp-2">Alienware Gaming Laptop 15"</h3>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">$1,299.00</p>
+</div>
+<button class="rounded-full bg-primary/10 p-2 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+<div class="aspect-square overflow-hidden rounded-t-lg bg-slate-100 relative">
+<span class="absolute top-2 left-2 bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded">Best Seller</span>
+<img alt="Classic coffee maker on wooden table" class="h-full w-full object-cover object-center group-hover:opacity-90 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjI9a_dm0Wq7wH-DBXDU-CorIR9RbiKSRuWlN_VAFRq5HvR0cuUeS8jMusrF9aF7rjAYUto5fLGA3YSGcm8FS0_QaEBW_3auEogF8n5ve3aqBwjTIvkZr-1nAqDIlD1WUpPrfQcnY1zwU6Q41_yIDyhHphccHenHVe6uCwlvfdl7mA_6zEo7RMookR0boM26eLnjLftYfAJIBgz3C-LOZ51K3U8XT_auT1MkWsbD2pGlLr7zDwCCyb3FZIFv6b773yAaWPegJpIP_d"/>
+<button class="absolute bottom-3 right-3 p-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="mb-1 flex items-center gap-1">
+<div class="flex text-yellow-400 text-sm">
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none text-slate-300">star</span>
+</div>
+<span class="text-xs text-slate-500">(315)</span>
+</div>
+<h3 class="text-sm font-medium text-slate-900 dark:text-white mb-2 line-clamp-2">Barista Pro Espresso Machine</h3>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">$450.00</p>
+<p class="text-xs text-slate-500 line-through">$499.00</p>
+</div>
+<button class="rounded-full bg-primary/10 p-2 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+<div class="aspect-square overflow-hidden rounded-t-lg bg-slate-100 relative">
+<img alt="Folded denim jeans stack" class="h-full w-full object-cover object-center group-hover:opacity-90 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0LCqQdcWnCoer9zBbHVoDtaXvNIEtO-IO308yR_OsIp9xL49ogw9ydfxZEQb7F29OjpefZqWY4W069quRR8dIpNE32hHiTJYtkIAe08achwjMFF44yF2tNSUImfMITfUZjTaY4lRgAZx56iTOnUjiWyajxF2H5BsOg_Zl9L9QCw9-atZJwWbBkiCab-oPe3iWBJVmf73Fn2hyyCSJP-DGL-HX6_oxb6HNg1n1v_uWUfYLWnYaVvYjD5OKr2hAU-JJDicWHHsVzh5K"/>
+<button class="absolute bottom-3 right-3 p-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="mb-1 flex items-center gap-1">
+<div class="flex text-yellow-400 text-sm">
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none text-slate-300">star</span>
+</div>
+<span class="text-xs text-slate-500">(67)</span>
+</div>
+<h3 class="text-sm font-medium text-slate-900 dark:text-white mb-2 line-clamp-2">Vintage Wash Denim Jacket</h3>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">$79.99</p>
+</div>
+<button class="rounded-full bg-primary/10 p-2 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+<div class="aspect-square overflow-hidden rounded-t-lg bg-slate-100 relative">
+<img alt="Modern minimalist blue backpack" class="h-full w-full object-cover object-center group-hover:opacity-90 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuKP4SFpYwO-ubUyn88v8eSKwMZIMpRqHQI2YI5U9RI7WxRORbp2_UZoLVJOnkwCVwhhKx1ge4C5y58I8Dl1xakPTqOMhXiO34m32oNJLXY3jiob_Zqsp0JeuOgo6yNxVTgLlRAzVQ0TEqrJkGtVnRzSfQG-0M9G0_eZyL2VJdWl-WJOAhjd5uCxGdjANqxX1tFaTtdb1bQ_aczbEumaxqW8SLIZiM4XJ-SOs6XfD7v3Iuj2SM4HXCgpDiVgszVZgVdO8qEt5Mx9iU"/>
+<button class="absolute bottom-3 right-3 p-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="mb-1 flex items-center gap-1">
+<div class="flex text-yellow-400 text-sm">
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+</div>
+<span class="text-xs text-slate-500">(15)</span>
+</div>
+<h3 class="text-sm font-medium text-slate-900 dark:text-white mb-2 line-clamp-2">Urban Commuter Laptop Backpack</h3>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">$55.00</p>
+</div>
+<button class="rounded-full bg-primary/10 p-2 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full hidden xl:flex">
+<div class="aspect-square overflow-hidden rounded-t-lg bg-slate-100 relative">
+<img alt="Sleek wireless mouse on dark background" class="h-full w-full object-cover object-center group-hover:opacity-90 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0u3ws3Z1Ste_sVX4YzdXHWTFeErrfXgRQ_AKWNMfyvlU15bncqxa9J_ELCzfjzILDoC1Z9lRKYaeIzl3minJ86Jtw3XrlWcXt5VnTLWqWz4tsyMxRzhVY5CupU1v2U5Haow-S81Sl5h8V0ZX53PrtTyZJNcTfr7QIM9nu_W7jftmTwZ3FYH7QtKKPRAXJ01sAlD0eVu4hk3p_N_x12pEOrG2TZYFzvDDVXVMDlflohATNM4Y7xklDU_3H43gN3N3K-DJ7kjeKJRZ5"/>
+<button class="absolute bottom-3 right-3 p-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="mb-1 flex items-center gap-1">
+<div class="flex text-yellow-400 text-sm">
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none fill-current">star</span>
+<span class="material-symbols-outlined text-[16px] !leading-none text-slate-300">star</span>
+</div>
+<span class="text-xs text-slate-500">(102)</span>
+</div>
+<h3 class="text-sm font-medium text-slate-900 dark:text-white mb-2 line-clamp-2">Precision Wireless Optical Mouse</h3>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">$29.99</p>
+</div>
+<button class="rounded-full bg-primary/10 p-2 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+<div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Get to Know Us</h3>
+<ul class="space-y-3">
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">About NexCart</a></li>
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Careers</a></li>
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Press Releases</a></li>
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">NexCart Science</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Connect with Us</h3>
+<ul class="space-y-3">
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Facebook</a></li>
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Twitter</a></li>
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Instagram</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Make Money with Us</h3>
+<ul class="space-y-3">
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Sell on NexCart</a></li>
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Affiliate Program</a></li>
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Advertise Your Products</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Let Us Help You</h3>
+<ul class="space-y-3">
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Your Account</a></li>
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Your Orders</a></li>
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Shipping Rates</a></li>
+<li><a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary" href="#">Help</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center size-6 bg-slate-200 dark:bg-slate-700 rounded text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-sm">shopping_bag</span>
+</div>
+<span class="text-slate-900 dark:text-white font-bold">NexCart</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400">© 2024 NexCart, Inc. or its affiliates</p>
+</div>
+</div>
+</footer>
+</body></html>
