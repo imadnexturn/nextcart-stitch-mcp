@@ -1,8 +1,8 @@
 # NexCart Shopping App - Memory Context
 
 ## Project Status
-Phase: Implementation - Phase 1 Setup
-Goal: Initialize Frontend (Vite/React/TS) and Backend (Node/Express/TS).
+Phase: Implementation - Phase 5 Shopping Cart
+Goal: Implement Cart API and Cart UI using TDD.
 
 ## Key Decisions
 - **Tech Stack**: React.js + TypeScript + Vite for frontend; Node.js + Express + lowdb for backend.
